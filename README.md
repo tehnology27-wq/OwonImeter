@@ -18,7 +18,7 @@
 - `dex/classes.dex` — скомпилированный `LogHelper` для слияния dex.
 - `patches/` — скрипты патчей Dart-библиотеки (`libapp.so`) по цепочке
   `libapp_auto15 → … → libapp_auto23` и исходники cave-кода (`.s`).
-- `patched/libapp_auto28.so` — финальная патченая Dart-библиотека (этап v58: остановка скана после подключения).
+- `patched/libapp_auto29.so` — финальная патченая Dart-библиотека (этап v59: один непрерывный скан без BLE-троттлинга).
 - `blutter_out/` — вывод Blutter (разбор Dart): `asm/`, `pp.txt`.
 - `tools/` — `annotate.py`, `scan.py` (аннотация дизассемблера по PP/строкам).
 - `docs/owon_protocol.md` — протокол ключей CM2100.
@@ -49,6 +49,7 @@
   (`0x760610`, `0x7606b8`) и NOP троттлинга сброса кэша (`0x760850`) (auto23)
 
 - `patch_v52.py` — быстрый reconnect и сохранение данных: таймер скана 30с→3с, безусловный рестарт скана в cave_timer, NOP removeClient при дисконнекте (auto24)\n- `patch_v53.py` — скан-таймер 3с→1с (auto25)\n- `patch_v55.py` — мгновенный reconnect (auto26)\n- `patch_v57.py` — остановка скана после подключения, нет падений при отключении (auto27)
+- `patch_v59.py` — startScan идемпотентен (не перезапускает уже идущий скан), таймер 1с лишь перезапускает скан если он остановлен: убирает 25-секундный BLE scan throttle (auto29)
 
 Java-слой: кнопки на экране (`MainActivity`), одиночная отправка `[code,1]`
 в `PluginController.sendKey` (без второго `[code,0]`), debounce 300 мс,
