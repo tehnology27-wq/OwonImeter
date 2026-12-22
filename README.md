@@ -18,7 +18,7 @@
 - `dex/classes.dex` — скомпилированный `LogHelper` для слияния dex.
 - `patches/` — скрипты патчей Dart-библиотеки (`libapp.so`) по цепочке
   `libapp_auto15 → … → libapp_auto23` и исходники cave-кода (`.s`).
-- `patched/libapp_auto23.so` — финальная патченая Dart-библиотека (этап v51).
+- `patched/libapp_auto23.so` / `libapp_auto24.so` — патченые Dart-библиотеки (этапы v51/v52).
 - `blutter_out/` — вывод Blutter (разбор Dart): `asm/`, `pp.txt`.
 - `tools/` — `annotate.py`, `scan.py` (аннотация дизассемблера по PP/строкам).
 - `docs/owon_protocol.md` — протокол ключей CM2100.
@@ -32,7 +32,7 @@
 2. Слить dex: `dexfile-cli merge <base_classes.dex> dex/classes.dex`
 3. Заменить `classes.dex` в базовом APK (stored) → `base-final.apk`
 4. В XAPK: заменить `com.owon.imeter.apk` на `base-final.apk`, а в
-   `config.arm64_v8a.apk` заменить `lib/arm64-v8a/libapp.so` на `patched/libapp_auto23.so`
+   `config.arm64_v8a.apk` заменить `lib/arm64-v8a/libapp.so` на `patched/libapp_auto24.so`
    (выровнять: `zipalign -p 4`)
 5. `apkeditor m -i <xapk> -clean-meta` → единый APK
 6. Подписать своим ключом (`imeter_patch.jks` в репозиторий не входит):
@@ -47,6 +47,8 @@
 - `patch_v42.py`, `patch_v43.py` — UI: полуширина дропдауна, скрытие иконки fullscreen (auto21/22)
 - `patch_v51.py` — график сразу: безусловные переходы в гейтах интервала выборки
   (`0x760610`, `0x7606b8`) и NOP троттлинга сброса кэша (`0x760850`) (auto23)
+
+- `patch_v52.py` — быстрый reconnect и сохранение данных: таймер скана 30с→3с, безусловный рестарт скана в cave_timer, NOP removeClient при дисконнекте (auto24)
 
 Java-слой: кнопки на экране (`MainActivity`), одиночная отправка `[code,1]`
 в `PluginController.sendKey` (без второго `[code,0]`), debounce 300 мс,
