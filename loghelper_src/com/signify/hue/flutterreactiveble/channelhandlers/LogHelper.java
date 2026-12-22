@@ -24,8 +24,6 @@ public final class LogHelper {
     private static BufferedWriter writer;
     private static Context appCtx;
     private static boolean started;
-    private static String lastConnectId;
-    private static long lastConnectMs;
     private static final SimpleDateFormat TS = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US);
 
     public static synchronized void init(Context ctx) {
@@ -170,13 +168,8 @@ public final class LogHelper {
     }
 
     public static synchronized boolean allowConnect(String deviceId) {
-        long now = System.currentTimeMillis();
-        if (deviceId != null && deviceId.equals(lastConnectId) && now - lastConnectMs < 1000) {
-            writeLineInternal("connect debounced for " + deviceId);
-            return false;
-        }
-        lastConnectId = deviceId;
-        lastConnectMs = now;
+        // Always allow: a dropped connect call leaves the Dart state machine stuck
+        // in "connecting" with no callback, permanently blocking reconnect.
         writeLineInternal("connect allowed for " + deviceId);
         return true;
     }

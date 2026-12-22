@@ -48,9 +48,15 @@
 - `patch_v51.py` — график сразу: безусловные переходы в гейтах интервала выборки
   (`0x760610`, `0x7606b8`) и NOP троттлинга сброса кэша (`0x760850`) (auto23)
 
-- `patch_v52.py` — быстрый reconnect и сохранение данных: таймер скана 30с→3с, безусловный рестарт скана в cave_timer, NOP removeClient при дисконнекте (auto24)\n- `patch_v53.py` — скан-таймер 3с→1с (auto25)\n- `patch_v55.py` — мгновенный reconnect (auto26)\n- `patch_v57.py` — остановка скана после подключения, нет падений при отключении (auto27)
-- `patch_v59.py` — startScan идемпотентен (не перезапускает уже идущий скан), таймер 1с лишь перезапускает скан если он остановлен: убирает 25-секундный BLE scan throttle (auto29)\n- `patch_v60.py` — снят early-return в duplicate-ветке `_deviceCallback` (`0x84fc6c` NOP): повторный advertise BDM заменяет старый элемент `_deviceList` новым объектом, cave снова находит его по указателю и сразу вызывает `connect()` после дисконнекта (auto30)
+- `patch_v52.py` — быстрый reconnect и сохранение данных: таймер скана 30с→3с, безусловный рестарт скана в cave_timer, NOP removeClient при дисконнекте (auto24)
+- `patch_v53.py` — скан-таймер 3с→1с (auto25)
+- `patch_v55.py` — мгновенный reconnect (auto26)
+- `patch_v57.py` — остановка скана после подключения, нет падений при отключении (auto27)
+- `patch_v59.py` — startScan идемпотентен (не перезапускает уже идущий скан), таймер 1с лишь перезапускает скан если он остановлен: убирает 25-секундный BLE scan throttle (auto29)
+- `patch_v60.py` — снят early-return в duplicate-ветке `_deviceCallback` (`0x84fc6c` NOP): повторный advertise BDM заменяет старый элемент `_deviceList` новым объектом, cave снова находит его по указателю и сразу вызывает `connect()` после дисконнекта (auto30)
+- v61 (Java, `LogHelper.allowConnect`) — убран 1-секундный debounce подключения: отклонённый connect не давал Dart никакого callback и навсегда оставлял состояние «подключение», блокируя переподключение
 
 Java-слой: кнопки на экране (`MainActivity`), одиночная отправка `[code,1]`
-в `PluginController.sendKey` (без второго `[code,0]`), debounce 300 мс,
-лог `imeter.log` в Downloads.
+в `PluginController.sendKey` (без второго `[code,0]`), debounce кнопок 300 мс,
+лог `imeter.log` в Downloads. `LogHelper.allowConnect` всегда разрешает connect
+(без debounce), чтобы переподключение после обрыва не залипало.
