@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="22" viewBox="0 0 14 22">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <path id="返回键" class="cls-1" d="M14,2.585,11.336,0,0,11,11.336,22,14,19.415,5.347,11Z"/>
+</svg>

@@ -1,0 +1,13 @@
+# build artifacts
+*.apk
+*.xapk
+*.idsig
+apktool_out/build/
+apktool_out/original/
+dexmerge*/
+signed-*/
+__pycache__/
+
+# secrets — never commit signing material
+*.jks
+*.keystore

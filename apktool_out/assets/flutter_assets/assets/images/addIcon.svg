@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <path id="添加设备" class="cls-1" d="M22,12.571H12.571V22H9.429V12.571H0V9.429H9.429V0h3.143V9.429H22Z"/>
+</svg>
